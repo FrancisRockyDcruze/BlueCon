@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bluetooth Device Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex flex-col min-h-screen">
+
+  <!-- Header -->
+  <header class="bg-blue-600 text-white p-4 text-center text-xl font-semibold">
+    Bluetooth Device Tracker
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow p-4 flex flex-col items-center">
+
+    <!-- Scan Button -->
+    <button
+      id="scanBtn"
+      class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 mb-4"
+    >
+      Scan & Select Device
+    </button>
+
+    <!-- Bluetooth Info Banner -->
+<div
+  id="bluetoothBanner"
+  class="hidden w-full max-w-md mb-4 p-3 rounded bg-yellow-100 text-yellow-800 text-sm text-center"
+>
+  Bluetooth is currently turned off or unavailable.
+  <br />
+  Please enable Bluetooth in your device settings and try again.
+</div>
+
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="hidden mb-4">
+      <svg
+        class="animate-spin h-8 w-8 text-blue-600"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+      >
+        <circle
+          class="opacity-25"
+          cx="12"
+          cy="12"
+          r="10"
+          stroke="currentColor"
+          stroke-width="4"
+        ></circle>
+        <path
+          class="opacity-75"
+          fill="currentColor"
+          d="M4 12a8 8 0 018-8v8H4z"
+        ></path>
+      </svg>
+    </div>
+
+    <!-- Selected Devices -->
+    <div class="w-full max-w-md bg-white shadow-md rounded p-4 mb-4">
+      <h2 class="text-lg font-bold mb-2">
+        Selected Devices (<span id="selectedCount">0</span>)
+      </h2>
+      <ul
+        id="selectedDevices"
+        class="list-disc list-inside text-gray-700"
+      ></ul>
+    </div>
+
+    <!-- Connected Devices -->
+    <div class="w-full max-w-md bg-white shadow-md rounded p-4">
+      <h2 class="text-lg font-bold mb-2">
+        Connected Devices (<span id="connectedCount">0</span>)
+      </h2>
+      <ul
+        id="connectedDevices"
+        class="list-disc list-inside text-gray-700"
+      ></ul>
+    </div>
+
+    <!-- Info Note -->
+    <p class="text-sm text-gray-500 mt-4 text-center max-w-md">
+      Note: Browsers require user permission to access Bluetooth devices.
+      Devices appear here only after you select them from the browser popup.
+    </p>
+
+  </main>
+
+  <footer class="bg-gray-200 text-gray-600 text-center p-4">
+    &copy; 2026 Bluetooth Web App
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
